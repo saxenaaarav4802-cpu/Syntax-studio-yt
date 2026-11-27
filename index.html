@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blox Fruits &amp; Roblox Creator Studio — YouTube Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">BF</div>
+      <div>
+        <div class="brand-title">Blox Fruits &amp; Roblox Creator Studio</div>
+        <div class="brand-sub">Live Telemetry • 24/7 Comment Auto-Replyer • Shorts Viral Lab</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="toggle-pill demo-toggle" title="Toggle realistic sample Blox Fruits creator data">
+        <input type="checkbox" id="demoModeToggle" checked />
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Demo Mode (Sample Blox Fruits Channel)</span>
+      </label>
+
+      <div id="channelChip" class="channel-chip">
+        <img id="channelAvatar" src="" alt="Channel Avatar" class="channel-avatar" />
+        <div class="channel-meta">
+          <span id="channelName" class="channel-name">KitsuneCombo Lab</span>
+          <span id="channelHandle" class="channel-handle">@KitsuneComboLab • Demo</span>
+        </div>
+      </div>
+
+      <a id="googleConnectBtn" href="/auth/google" class="btn btn-primary">Sign in with Google</a>
+      <button id="googleDisconnectBtn" type="button" class="btn btn-ghost hidden">Disconnect</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quota & Connection Banner -->
+    <section class="card quota-bar">
+      <div class="quota-left">
+        <span id="modeBadge" class="badge badge-demo">DEMO MODE ACTIVE</span>
+        <span id="authStatusText" class="muted">Testing locally with sample Blox Fruits &amp; Roblox data. Connect Google OAuth for live API sync.</span>
+      </div>
+      <div class="quota-right">
+        <div class="quota-meter-wrap">
+          <div class="quota-label-row">
+            <span>Daily API Quota</span>
+            <span id="quotaText" class="mono">1,420 / 10,000 units</span>
+          </div>
+          <div class="progress-track">
+            <div id="quotaProgressBar" class="progress-fill" style="width: 14.2%;"></div>
+          </div>
+        </div>
+        <button id="manualSyncBtn" type="button" class="btn btn-secondary">Refresh Now</button>
+      </div>
+    </section>
+
+    <!-- Live Counters -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-header">
+          <span>Live Subscribers</span>
+          <span class="kpi-tag">YouTube Data v3</span>
+        </div>
+        <div id="kpiSubs" class="kpi-value mono">248,900</div>
+        <div id="kpiSubsSub" class="kpi-footer">Last updated: Just now</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-header">
+          <span>Total Channel Views</span>
+          <span class="kpi-tag">Cumulative</span>
+        </div>
+        <div id="kpiViews" class="kpi-value mono">34,820,450</div>
+        <div id="kpiViewsSub" class="kpi-footer">Shorts + Long-form</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-header">
+          <span>Total Likes</span>
+          <span class="kpi-tag">Engagement</span>
+        </div>
+        <div id="kpiLikes" class="kpi-value mono">1,642,300</div>
+        <div id="kpiLikesSub" class="kpi-footer">Across tracked uploads</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-header">
+          <span>Estimated Watch Time</span>
+          <span class="kpi-tag">Analytics v2</span>
+        </div>
+        <div id="kpiWatchTime" class="kpi-value mono">1,984,500m</div>
+        <div id="kpiWatchTimeSub" class="kpi-footer">~33,075 hours</div>
+      </div>
+    </section>
+
+    <!-- 24/7 Worker Controls & Live Monitor Log -->
+    <section class="two-col">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>24/7 Worker &amp; Quota Safeguards</h2>
+            <p class="muted">Background polling &amp; rate-limit protection</p>
+          </div>
+          <span id="workerStatusPill" class="badge badge-ok">Worker Ready</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pollIntervalInput">Poll Interval (minutes)</label>
+            <input id="pollIntervalInput" type="number" min="1" max="1440" value="10" />
+          </div>
+          <div class="form-group">
+            <label for="cooldownInput">Per-User/Video Cooldown (mins)</label>
+            <input id="cooldownInput" type="number" min="0" max="1440" value="60" />
+          </div>
+          <div class="form-group">
+            <label for="dailyQuotaInput">Daily Quota Cap (units)</label>
+            <input id="dailyQuotaInput" type="number" min="100" max="1000000" value="10000" />
+          </div>
+          <div class="form-group">
+            <label for="reserveBufferInput">Reserve Buffer (units)</label>
+            <input id="reserveBufferInput" type="number" min="0" max="50000" value="500" />
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <label class="toggle-pill">
+            <input type="checkbox" id="autoReplyToggle" />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto-Reply Enabled</span>
+          </label>
+
+          <label class="toggle-pill">
+            <input type="checkbox" id="dryRunToggle" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Dry Run / Approval Queue</span>
+          </label>
+
+          <button id="saveWorkerSettingsBtn" type="button" class="btn btn-primary">Save Worker Config</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>24/7 Monitor Log</h2>
+            <p class="muted">Background checks, comment detections, quota cost &amp; backoff events</p>
+          </div>
+          <button id="simulatePollBtn" type="button" class="btn btn-secondary btn-sm">Simulate Poll Tick</button>
+        </div>
+        <div id="monitorLogList" class="log-feed"></div>
+      </div>
+    </section>
+
+    <!-- Auto Comment Replyer -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Auto Comment Replyer</h2>
+          <p class="muted">Keyword rules with <code>{author}</code> and <code>{videoTitle}</code> • Duplicate &amp; cooldown protection active</p>
+        </div>
+        <button id="addRuleBtn" type="button" class="btn btn-secondary btn-sm">+ Add Keyword Rule</button>
+      </div>
+
+      <div class="two-col replyer-layout">
+        <div>
+          <h3>Keyword Rules &amp; Fallback</h3>
+          <div id="rulesList" class="rules-list"></div>
+
+          <div class="form-group fallback-box">
+            <label for="fallbackTemplateInput">Fallback Reply Template (when no keyword matches)</label>
+            <textarea id="fallbackTemplateInput" rows="2"></textarea>
+          </div>
+          <button id="saveRulesBtn" type="button" class="btn btn-primary btn-sm">Save Reply Rules</button>
+        </div>
+
+        <div>
+          <h3>Approval Queue (<span id="queueCount">0</span>)</h3>
+          <div id="approvalQueueList" class="queue-list"></div>
+
+          <h3 class="mt-16">Sent / Dry-Run Reply History (<span id="historyCount">0</span>)</h3>
+          <div id="replyHistoryList" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Performance Analytics (Best vs Lowest) -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Video Performance Analytics — Best vs. Lowest</h2>
+          <p class="muted">Diagnostic comparison across views, likes, comments, and watch time</p>
+        </div>
+        <div class="sort-controls">
+          <label for="sortVideosSelect" class="muted">Sort by:</label>
+          <select id="sortVideosSelect">
+            <option value="views">Views (High → Low)</option>
+            <option value="likes">Likes (High → Low)</option>
+            <option value="comments">Comments (High → Low)</option>
+            <option value="estimatedMinutesWatched">Watch Time (High → Low)</option>
+            <option value="engagementRate">Engagement Rate %</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="best-lowest-grid">
+        <div id="bestVideoCard" class="perf-card perf-best"></div>
+        <div id="lowestVideoCard" class="perf-card perf-lowest"></div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="videoPerfChart" height="105"></canvas>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Video Title</th>
+              <th>Format</th>
+              <th data-sort="views">Views</th>
+              <th data-sort="likes">Likes</th>
+              <th data-sort="comments">Comments</th>
+              <th data-sort="estimatedMinutesWatched">Watch Time</th>
+              <th data-sort="engagementRate">Eng. Rate</th>
+            </tr>
+          </thead>
+          <tbody id="videosTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Roblox & Blox Fruits Idea Generator + Shorts Viral Optimizer -->
+    <section class="two-col">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Blox Fruits &amp; Roblox Idea Generator</h2>
+            <p class="muted">15–45s Shorts scripts, hooks, SFX/text cues &amp; tags</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ideaCategorySelect">Content Niche</label>
+            <select id="ideaCategorySelect">
+              <option value="pvp">PvP Combos &amp; Builds</option>
+              <option value="fruit">Fruit Tier / Rework Reactions</option>
+              <option value="trading">Trading &amp; Value Flips</option>
+              <option value="challenge">Challenge Runs</option>
+              <option value="boss">Boss / Raid Tips</option>
+              <option value="update">Update &amp; Patch News</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ideaFocusInput">Fruit / Sword / Roblox Focus</label>
+            <input id="ideaFocusInput" type="text" value="Dragon + Sanguine Art" placeholder="e.g. Kitsune, Portal, Raid" />
+          </div>
+        </div>
+
+        <button id="generateIdeaBtn" type="button" class="btn btn-primary">Generate Viral Concept</button>
+        <div id="generatedIdeaBox" class="idea-output"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Shorts Viral Checklist &amp; Action Advisor</h2>
+            <p class="muted">Tailored to your Lowest vs. Best performing videos</p>
+          </div>
+        </div>
+        <div id="shortsAdvisorBox" class="advisor-list"></div>
+      </div>
+    </section>
+
+    <!-- Best Upload Time Reminder -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Best Upload Time Reminder</h2>
+          <p class="muted">Calculated from your upload/engagement patterns &amp; local timezone with browser alerts</p>
+        </div>
+        <div class="reminder-actions">
+          <span id="userTimezoneBadge" class="badge badge-neutral"></span>
+          <button id="enableNotifBtn" type="button" class="btn btn-secondary btn-sm">Enable Browser Notifications</button>
+          <button id="testNotifBtn" type="button" class="btn btn-ghost btn-sm">Test Reminder</button>
+        </div>
+      </div>
+
+      <div id="uploadWindowsGrid" class="windows-grid"></div>
+      <div id="reminderStatusLine" class="muted mt-12"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
